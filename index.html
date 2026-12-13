@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketTrack - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>💰 PocketTrack</h1>
+        <p>Manage your daily expenses smartly</p>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard">
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 id="totalExpenses">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>This Month</h3>
+                <h2 id="monthlyExpenses">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Transactions</h3>
+                <h2 id="transactionCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Top Category</h3>
+                <h2 id="topCategory">None</h2>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 id="formHeading">Add New Expense</h2>
+
+            <form id="expenseForm">
+                <input type="hidden" id="expenseId">
+
+                <div class="form-group">
+                    <label for="title">Expense Name</label>
+                    <input type="text" id="title"
+                        placeholder="e.g. Grocery" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount"
+                        placeholder="Enter amount"
+                        min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Education">Education</option>
+                        <option value="Health">Health</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Add Expense
+                </button>
+
+                <button type="button" id="cancelEdit"
+                    class="cancel-btn" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+        </section>
+
+        <section class="expense-section">
+            <h2>Expense History</h2>
+
+            <div class="filters">
+                <input type="search" id="searchInput"
+                    placeholder="Search expenses...">
+
+                <select id="filterCategory">
+                    <option value="All">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div id="expenseList"></div>
+        </section>
+
+        <section class="summary-section">
+            <h2>Category-wise Summary</h2>
+            <div id="categorySummary"></div>
+        </section>
+
+        <section class="api-section">
+            <h2>API Integration</h2>
+            <p>Load sample transactions from an external API.</p>
+            <button id="loadApiButton">Load API Data</button>
+            <p id="apiStatus" role="status"></p>
+            <div id="apiResults"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 PocketTrack Expense Tracker</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+    
+
+</body>
+</html>
